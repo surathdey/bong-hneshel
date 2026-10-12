@@ -7153,6 +7153,8 @@ async def _startup():
 @app.on_event("shutdown")
 async def _shutdown():
     from platform_client import stop_platform_poller
+import utils.transport
+import utils.session
     await stop_platform_poller()
     await _push_client.aclose()
     client.close()
